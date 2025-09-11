@@ -4,19 +4,18 @@ let recycled = 0;
 let trashitems = [];
 
 const trashTypes = ["🍌", "🍕", "💩", "🥑", "🤡"];
-
 const catchsound = new Audio("mixkit-winning-a-coin-video-game-2069.wav");
 const bgmusic = new Audio("mixkit-game-level-music-689.wav");
 
 let musicStarted = false;
 
+// Start music on click or touch
 document.addEventListener("click", () => {
   if (!musicStarted) {
     bgmusic.play().catch(() => console.log("Background music blocked"));
     musicStarted = true;
   }
 });
-
 document.addEventListener("touchstart", () => {
   if (!musicStarted) {
     bgmusic.play().catch(() => console.log("Background music blocked"));
@@ -31,14 +30,12 @@ const leveldisplay = document.querySelector(".level");
 function createtrash(num) {
   for (let i = 0; i < num; i++) {
     let type = trashTypes[Math.floor(Math.random() * trashTypes.length)];
-
     let trash = document.createElement("div");
     trash.textContent = type;
     trash.classList.add("trash");
 
     let size = Math.random() * 2 + 2;
     trash.style.fontSize = size + "rem";
-
     trash.style.position = "absolute";
     trash.style.left = Math.random() * (window.innerWidth - 50) + "px";
     trash.style.top = Math.random() * (window.innerHeight - 150) + "px";
@@ -46,28 +43,40 @@ function createtrash(num) {
     document.body.appendChild(trash);
     trashitems.push(trash);
 
-    // --- MOUSE EVENTS ---
-    trash.onmousedown = function (event) {
-      let shiftX = event.clientX - trash.getBoundingClientRect().left;
-      let shiftY = event.clientY - trash.getBoundingClientRect().top;
+    // Unified drag function for both mouse and touch
+    function startDrag(pageX, pageY) {
+      let shiftX = pageX - trash.getBoundingClientRect().left;
+      let shiftY = pageY - trash.getBoundingClientRect().top;
 
       trash.style.position = "absolute";
       trash.style.zIndex = 1000;
 
-      function moveAt(pageX, pageY) {
-        trash.style.left = pageX - shiftX + "px";
-        trash.style.top = pageY - shiftY + "px";
+      function moveAt(x, y) {
+        trash.style.left = x - shiftX + "px";
+        trash.style.top = y - shiftY + "px";
       }
 
-      moveAt(event.pageX, event.pageY);
+      moveAt(pageX, pageY);
 
-      document.onmousemove = function (event) {
-        moveAt(event.pageX, event.pageY);
-      };
+      function onMove(event) {
+        event.preventDefault(); // prevent scrolling on touch
+        let x, y;
+        if (event.type.startsWith("touch")) {
+          let touch = event.touches[0];
+          x = touch.pageX;
+          y = touch.pageY;
+        } else {
+          x = event.pageX;
+          y = event.pageY;
+        }
+        moveAt(x, y);
+      }
 
-      trash.onmouseup = function () {
-        document.onmousemove = null;
-        trash.onmouseup = null;
+      function endDrag() {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", endDrag);
+        document.removeEventListener("touchmove", onMove);
+        document.removeEventListener("touchend", endDrag);
 
         let binRect = bin.getBoundingClientRect();
         let trashRect = trash.getBoundingClientRect();
@@ -81,7 +90,6 @@ function createtrash(num) {
           trash.remove();
           recycled++;
           message.textContent = "Good Job! You collected " + recycled + " trashes";
-
           catchsound.currentTime = 0;
           catchsound.play();
 
@@ -99,43 +107,27 @@ function createtrash(num) {
             bin.style.transform = "scale(1.2)";
           }, 200);
         }
-      };
-    };
-
-    // --- TOUCH EVENTS (outside onmousedown!) ---
-    trash.ontouchstart = function (event) {
-      let touch = event.touches[0];
-      let shiftX = touch.clientX - trash.getBoundingClientRect().left;
-      let shiftY = touch.clientY - trash.getBoundingClientRect().top;
-
-      trash.style.position = "absolute";
-      trash.style.zIndex = 1000;
-
-      function moveAt(pageX, pageY) {
-        trash.style.left = pageX - shiftX + "px";
-        trash.style.top = pageY - shiftY + "px";
       }
 
-      moveAt(touch.pageX, touch.pageY);
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", endDrag);
+      document.addEventListener("touchmove", onMove, { passive: false });
+      document.addEventListener("touchend", endDrag);
+    }
 
-      document.ontouchmove = function (event) {
-        let touch = event.touches[0];
-        moveAt(touch.pageX, touch.pageY);
-      };
-
-      trash.ontouchend = function () {
-        document.ontouchmove = null;
-        trash.ontouchend = null;
-
-        // Reuse the same bin check logic as mouse
-        trash.onmouseup();
-      };
-    };
+    trash.addEventListener("mousedown", (e) => startDrag(e.pageX, e.pageY));
+    trash.addEventListener(
+      "touchstart",
+      (e) => startDrag(e.touches[0].pageX, e.touches[0].pageY),
+      { passive: false }
+    );
   }
 }
 
+// Initialize trash
 createtrash(trashcount);
 
+// Paw animation
 setInterval(() => {
   let paw = document.createElement("div");
   paw.textContent = "🐾";
