@@ -6,7 +6,6 @@ let trashitems = [];
 const trashTypes = ["🍌", "🍕", "💩", "🥑", "🤡"];
 
 const catchsound = new Audio("mixkit-winning-a-coin-video-game-2069.wav");
-
 const bgmusic = new Audio("mixkit-game-level-music-689.wav");
 
 let musicStarted = false;
@@ -15,27 +14,15 @@ document.addEventListener("click", () => {
   if (!musicStarted) {
     bgmusic.play().catch(() => console.log("Background music blocked"));
     musicStarted = true;
-
-    
   }
-
-
-  
 });
-
-
-
 
 document.addEventListener("touchstart", () => {
   if (!musicStarted) {
     bgmusic.play().catch(() => console.log("Background music blocked"));
     musicStarted = true;
-
-    
   }
-
 });
-
 
 const bin = document.querySelector(".bin");
 const message = document.querySelector(".massage");
@@ -59,14 +46,13 @@ function createtrash(num) {
     document.body.appendChild(trash);
     trashitems.push(trash);
 
+    // --- MOUSE EVENTS ---
     trash.onmousedown = function (event) {
       let shiftX = event.clientX - trash.getBoundingClientRect().left;
       let shiftY = event.clientY - trash.getBoundingClientRect().top;
 
       trash.style.position = "absolute";
       trash.style.zIndex = 1000;
-
-      
 
       function moveAt(pageX, pageY) {
         trash.style.left = pageX - shiftX + "px";
@@ -78,18 +64,6 @@ function createtrash(num) {
       document.onmousemove = function (event) {
         moveAt(event.pageX, event.pageY);
       };
-
-
-
-
-
-
-
-
-
-
-
-
 
       trash.onmouseup = function () {
         document.onmousemove = null;
@@ -105,10 +79,8 @@ function createtrash(num) {
           trashRect.top + trashRect.height / 2 < binRect.bottom
         ) {
           trash.remove();
-
           recycled++;
-          message.textContent =
-            "Good Job !you collected  " + recycled + " trashes";
+          message.textContent = "Good Job! You collected " + recycled + " trashes";
 
           catchsound.currentTime = 0;
           catchsound.play();
@@ -123,84 +95,44 @@ function createtrash(num) {
           }
 
           bin.style.transform = "scale(1.5)";
-
           setTimeout(() => {
             bin.style.transform = "scale(1.2)";
           }, 200);
         }
       };
-
-
-
-
-
-
-
-trash.ontouchstart = function(event) {
-    let touch = event.touches[0];
-    let shiftX = touch.clientX - trash.getBoundingClientRect().left;
-    let shiftY = touch.clientY - trash.getBoundingClientRect().top;
-
-    trash.style.position = "absolute";
-    trash.style.zIndex = 1000;
-
-    function moveAt(pageX, pageY) {
-        trash.style.left = pageX - shiftX + "px";
-        trash.style.top = pageY - shiftY + "px";
-    }
-
-    moveAt(touch.pageX, touch.pageY);
-
-    document.ontouchmove = function(event) {
-        let touch = event.touches[0];
-        moveAt(touch.pageX, touch.pageY);
     };
 
-    trash.ontouchend = function() {
+    // --- TOUCH EVENTS (outside onmousedown!) ---
+    trash.ontouchstart = function (event) {
+      let touch = event.touches[0];
+      let shiftX = touch.clientX - trash.getBoundingClientRect().left;
+      let shiftY = touch.clientY - trash.getBoundingClientRect().top;
+
+      trash.style.position = "absolute";
+      trash.style.zIndex = 1000;
+
+      function moveAt(pageX, pageY) {
+        trash.style.left = pageX - shiftX + "px";
+        trash.style.top = pageY - shiftY + "px";
+      }
+
+      moveAt(touch.pageX, touch.pageY);
+
+      document.ontouchmove = function (event) {
+        let touch = event.touches[0];
+        moveAt(touch.pageX, touch.pageY);
+      };
+
+      trash.ontouchend = function () {
         document.ontouchmove = null;
         trash.ontouchend = null;
 
-        // Here you can call the existing function you already use for bin check
-        trash.onmouseup(); 
-    };
-};
-
-
-
-
-
-
-
-
-
-
-
-      
+        // Reuse the same bin check logic as mouse
+        trash.onmouseup();
+      };
     };
   }
 }
-
-
-
-
-
-
-      
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 createtrash(trashcount);
 
@@ -220,8 +152,3 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
-
-
-
-
-
