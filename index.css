@@ -39,6 +39,7 @@ main {
   cursor: pointer;
   transition: transform 0.2s ease, top 0.3s ease, left 0.3s;
   touch-action:none;
+  
 }
 
 .level {
@@ -115,6 +116,7 @@ h1 {
 }
 
 }
+
 
 
 
