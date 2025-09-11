@@ -66,6 +66,8 @@ function createtrash(num) {
       trash.style.position = "absolute";
       trash.style.zIndex = 1000;
 
+      
+
       function moveAt(pageX, pageY) {
         trash.style.left = pageX - shiftX + "px";
         trash.style.top = pageY - shiftY + "px";
@@ -76,6 +78,10 @@ function createtrash(num) {
       document.onmousemove = function (event) {
         moveAt(event.pageX, event.pageY);
       };
+
+
+trash.ontouchstart = trash.onmousedown;
+      
 
       trash.onmouseup = function () {
         document.onmousemove = null;
@@ -137,5 +143,6 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
+
 
 
