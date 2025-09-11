@@ -15,7 +15,19 @@ document.addEventListener("click", () => {
   if (!musicStarted) {
     bgmusic.play().catch(() => console.log("Background music blocked"));
     musicStarted = true;
+
+    
   }
+
+document.addEventListener("touchstart", () => {
+  if (!musicStarted) {
+    bgmusic.play().catch(() => console.log("Background music blocked"));
+    musicStarted = true;
+
+    
+  }
+
+  
 });
 
 const bin = document.querySelector(".bin");
@@ -118,3 +130,4 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
+
