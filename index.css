@@ -25,7 +25,7 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 10rem;
+  font-size: 7rem;
   border-radius: 13%;
   border: solid purple;
   transition: transform 0.3s ease; /* shorter, smoother animation */
@@ -116,6 +116,7 @@ h1 {
 }
 
 }
+
 
 
 
