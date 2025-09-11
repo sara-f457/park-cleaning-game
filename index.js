@@ -25,24 +25,7 @@ document.addEventListener("touchstart", startMusic, { once: true });
 
 
 
-// const catchsound = new Audio("mixkit-winning-a-coin-video-game-2069.wav");
-// const bgmusic = new Audio("mixkit-game-level-music-689.wav");
 
-// let musicStarted = false;
-
-// // Start music on click or touch
-// document.addEventListener("click", () => {
-//   if (!musicStarted) {
-//     bgmusic.play().catch(() => console.log("Background music blocked"));
-//     musicStarted = true;
-//   }
-// });
-// document.addEventListener("touchstart", () => {
-//   if (!musicStarted) {
-//     bgmusic.play().catch(() => console.log("Background music blocked"));
-//     musicStarted = true;
-//   }
-// });
 
 const bin = document.querySelector(".bin");
 const message = document.querySelector(".massage");
@@ -165,4 +148,5 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
+
 
