@@ -63,8 +63,8 @@ main {
     position: absolute;
     bottom: 5%;
     left: 70%;
-    width: 6rem;
-    height: 8rem;
+    width: 7rem;
+    height: 9rem;
 
     display: flex;
     justify-content: center;
@@ -79,7 +79,7 @@ main {
 
   .trash {
   position: absolute;
-  font-size: 1rem;
+  font-size: 0.1rem;
   cursor: pointer;
   transition: transform 0.2s ease, top 0.3s ease, left 0.3s;
 }
@@ -114,5 +114,6 @@ h1 {
 }
 
 }
+
 
 
