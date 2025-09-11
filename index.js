@@ -85,9 +85,11 @@ function createtrash(num) {
 
 
 
-// Touch events for mobile
+
+
+
 trash.ontouchstart = function(event) {
-    let touch = event.touches[0]; // get first finger
+    let touch = event.touches[0];
     let shiftX = touch.clientX - trash.getBoundingClientRect().left;
     let shiftY = touch.clientY - trash.getBoundingClientRect().top;
 
@@ -110,39 +112,15 @@ trash.ontouchstart = function(event) {
         document.ontouchmove = null;
         trash.ontouchend = null;
 
-        let binRect = bin.getBoundingClientRect();
-        let trashRect = trash.getBoundingClientRect();
-
-        if (
-            trashRect.left + trashRect.width / 2 > binRect.left &&
-            trashRect.left + trashRect.width / 2 < binRect.right &&
-            trashRect.top + trashRect.height / 2 > binRect.top &&
-            trashRect.top + trashRect.height / 2 < binRect.bottom
-        ) {
-            trash.remove();
-            recycled++;
-            message.textContent = "Good Job! You collected " + recycled + " trashes";
-
-            catchsound.currentTime = 0;
-            catchsound.play();
-
-            if (recycled === trashcount) {
-                level++;
-                trashcount += 2;
-                recycled = 0;
-                message.textContent = "Level up! New trash incoming...";
-                leveldisplay.textContent = "Level: " + level;
-                createtrash(trashcount);
-            }
-
-            bin.style.transform = "scale(1.5)";
-            setTimeout(() => {
-                bin.style.transform = "scale(1.2)";
-            }, 200);
-        }
+        // Here you can call the existing function you already use for bin check
+        trash.onmouseup(); 
     };
 };
 
+
+
+
+      
 
 
 
