@@ -80,7 +80,76 @@ function createtrash(num) {
       };
 
 
-trash.ontouchstart = trash.onmousedown;
+
+
+
+
+
+// Touch events for mobile
+trash.ontouchstart = function(event) {
+    let touch = event.touches[0]; // get first finger
+    let shiftX = touch.clientX - trash.getBoundingClientRect().left;
+    let shiftY = touch.clientY - trash.getBoundingClientRect().top;
+
+    trash.style.position = "absolute";
+    trash.style.zIndex = 1000;
+
+    function moveAt(pageX, pageY) {
+        trash.style.left = pageX - shiftX + "px";
+        trash.style.top = pageY - shiftY + "px";
+    }
+
+    moveAt(touch.pageX, touch.pageY);
+
+    document.ontouchmove = function(event) {
+        let touch = event.touches[0];
+        moveAt(touch.pageX, touch.pageY);
+    };
+
+    trash.ontouchend = function() {
+        document.ontouchmove = null;
+        trash.ontouchend = null;
+
+        let binRect = bin.getBoundingClientRect();
+        let trashRect = trash.getBoundingClientRect();
+
+        if (
+            trashRect.left + trashRect.width / 2 > binRect.left &&
+            trashRect.left + trashRect.width / 2 < binRect.right &&
+            trashRect.top + trashRect.height / 2 > binRect.top &&
+            trashRect.top + trashRect.height / 2 < binRect.bottom
+        ) {
+            trash.remove();
+            recycled++;
+            message.textContent = "Good Job! You collected " + recycled + " trashes";
+
+            catchsound.currentTime = 0;
+            catchsound.play();
+
+            if (recycled === trashcount) {
+                level++;
+                trashcount += 2;
+                recycled = 0;
+                message.textContent = "Level up! New trash incoming...";
+                leveldisplay.textContent = "Level: " + level;
+                createtrash(trashcount);
+            }
+
+            bin.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                bin.style.transform = "scale(1.2)";
+            }, 200);
+        }
+    };
+};
+
+
+
+
+
+
+
+      
       
 
       trash.onmouseup = function () {
@@ -143,6 +212,7 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
+
 
 
 
