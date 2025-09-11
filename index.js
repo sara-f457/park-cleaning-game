@@ -88,47 +88,8 @@ function createtrash(num) {
 
 
 
-trash.ontouchstart = function(event) {
-    let touch = event.touches[0];
-    let shiftX = touch.clientX - trash.getBoundingClientRect().left;
-    let shiftY = touch.clientY - trash.getBoundingClientRect().top;
-
-    trash.style.position = "absolute";
-    trash.style.zIndex = 1000;
-
-    function moveAt(pageX, pageY) {
-        trash.style.left = pageX - shiftX + "px";
-        trash.style.top = pageY - shiftY + "px";
-    }
-
-    moveAt(touch.pageX, touch.pageY);
-
-    document.ontouchmove = function(event) {
-        let touch = event.touches[0];
-        moveAt(touch.pageX, touch.pageY);
-    };
-
-    trash.ontouchend = function() {
-        document.ontouchmove = null;
-        trash.ontouchend = null;
-
-        // Here you can call the existing function you already use for bin check
-        trash.onmouseup(); 
-    };
-};
 
 
-
-
-      
-
-
-
-
-
-
-      
-      
 
       trash.onmouseup = function () {
         document.onmousemove = null;
@@ -168,9 +129,78 @@ trash.ontouchstart = function(event) {
           }, 200);
         }
       };
+
+
+
+
+
+
+
+trash.ontouchstart = function(event) {
+    let touch = event.touches[0];
+    let shiftX = touch.clientX - trash.getBoundingClientRect().left;
+    let shiftY = touch.clientY - trash.getBoundingClientRect().top;
+
+    trash.style.position = "absolute";
+    trash.style.zIndex = 1000;
+
+    function moveAt(pageX, pageY) {
+        trash.style.left = pageX - shiftX + "px";
+        trash.style.top = pageY - shiftY + "px";
+    }
+
+    moveAt(touch.pageX, touch.pageY);
+
+    document.ontouchmove = function(event) {
+        let touch = event.touches[0];
+        moveAt(touch.pageX, touch.pageY);
+    };
+
+    trash.ontouchend = function() {
+        document.ontouchmove = null;
+        trash.ontouchend = null;
+
+        // Here you can call the existing function you already use for bin check
+        trash.onmouseup(); 
+    };
+};
+
+
+
+
+
+
+
+
+
+
+
+      
     };
   }
 }
+
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 createtrash(trashcount);
 
@@ -190,6 +220,7 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
+
 
 
 
