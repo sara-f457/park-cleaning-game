@@ -19,6 +19,13 @@ document.addEventListener("click", () => {
     
   }
 
+
+  
+});
+
+
+
+
 document.addEventListener("touchstart", () => {
   if (!musicStarted) {
     bgmusic.play().catch(() => console.log("Background music blocked"));
@@ -27,8 +34,8 @@ document.addEventListener("touchstart", () => {
     
   }
 
-  
 });
+
 
 const bin = document.querySelector(".bin");
 const message = document.querySelector(".massage");
@@ -130,4 +137,5 @@ setInterval(() => {
 
   setTimeout(() => paw.remove(), 1000);
 }, 3000);
+
 
